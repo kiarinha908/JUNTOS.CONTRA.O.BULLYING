@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FECULEMA - Tecnologia e Empatia Digital</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c5aa0;
+            --secondary: #e63946;
+            --accent: #f4a261;
+            --light: #f1faee;
+            --dark: #1d3557;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            color: white;
+            padding: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo {
+            width: 80px;
+            height: 80px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--primary);
+            font-size: 0.9rem;
+            text-align: center;
+            padding: 5px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .title-section h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+        
+        .title-section h2 {
+            font-size: 1.2rem;
+            font-weight: normal;
+        }
+        
+        nav {
+            background-color: var(--dark);
+            padding: 0.8rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .nav-container a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1.5rem;
+            margin: 0 5px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        .nav-container a:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+        
+        section {
+            margin-bottom: 3rem;
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        h2 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent);
+        }
+        
+        h3 {
+            color: var(--secondary);
+            margin: 1.5rem 0 1rem;
+        }
+        
+        p {
+            margin-bottom: 1rem;
+        }
+        
+        .bullying-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .type-card {
+            background-color: #f8f9fa;
+            border-left: 4px solid var(--accent);
+            padding: 1.5rem;
+            border-radius: 5px;
+            transition: transform 0.3s;
+        }
+        
+        .type-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .type-card h4 {
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+        
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+        
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .action-card {
+            background-color: var(--light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .action-card:hover {
+            background-color: #e9f0e9;
+            transform: scale(1.03);
+        }
+        
+        .action-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        form {
+            background-color: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-top: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: var(--dark);
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+        }
+        
+        button:hover {
+            background-color: var(--dark);
+        }
+        
+        .anonymous-note {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            border-radius: 4px;
+        }
+        
+        footer {
+            background-color: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 3rem;
+        }
+        
+        .contact-info {
+            margin-top: 1rem;
+        }
+        
+        .contact-info a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo-container {
+                margin-bottom: 1rem;
+            }
+            
+            .nav-container {
+                flex-wrap: wrap;
+            }
+            
+            .nav-container a {
+                padding: 0.5rem 1rem;
+                margin: 2px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo-container">
+                <div class="logo">
+                    <div>IEMA<br>Carolina<br>Sertão<br>Maranhense</div>
+                </div>
+                <div class="title-section">
+                    <h1>Feira Cultural e Étnico-Racial Maranhense - FECULEMA</h1>
+                    <h2>Tecnologia e Empatia Digital: Conectando Mentes Para Combater o Bullying</h2>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <nav>
+        <div class="nav-container">
+            <a href="#sobre">Sobre o Projeto</a>
+            <a href="#tipos">Tipos de Bullying</a>
+            <a href="#cyberbullying">Cyberbullying</a>
+            <a href="#denuncia">Denúncia Anônima</a>
+            <a href="#neadh">NEADH</a>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <section id="sobre">
+            <h2>Sobre o Projeto FECULEMA</h2>
+            <p>O projeto Feira Cultural e Étnico-Racial Maranhense (FECULEMA) é uma iniciativa do IEMA Pleno Carolina Sertão Maranhense que tem como objetivo promover a conscientização sobre questões étnico-raciais e culturais, com foco especial no combate ao bullying e cyberbullying através da tecnologia e empatia digital.</p>
+            
+            <p>Neste ano, o tema escolhido é "Tecnologia e Empatia Digital: Conectando Mentes Para Combater o Bullying", buscando utilizar as ferramentas digitais para criar um ambiente escolar mais seguro, inclusivo e respeitoso.</p>
+            
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/Z7RkKs2b69E" title="Vídeo sobre Bullying e Cyberbullying" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </section>
+        
+        <section id="tipos">
+            <h2>Tipos de Bullying</h2>
+            <p>O bullying pode se manifestar de diversas formas. É importante reconhecer cada tipo para poder combatê-lo adequadamente:</p>
+            
+            <div class="bullying-types">
+                <div class="type-card">
+                    <h4>Bullying Físico</h4>
+                    <p>Envolve agressões físicas como empurrões, chutes, socos, ou qualquer tipo de violência corporal. É mais comum entre meninos.</p>
+                </div>
+                
+                <div class="type-card">
+                    <h4>Bullying Verbal</h4>
+                    <p>Inclui xingamentos, apelidos pejorativos, insultos, comentários racistas ou homofóbicos. Pode causar danos psicológicos profundos.</p>
+                </div>
+                
+                <div class="type-card">
+                    <h4>Bullying Social</h4>
+                    <p>Envolve a exclusão intencional de alguém de grupos sociais, espalhar rumores, isolar a pessoa e prejudicar sua reputação.</p>
+                </div>
+                
+                <div class="type-card">
+                    <h4>Bullying Psicológico</h4>
+                    <p>Inclui intimidação, perseguição, ameaças e chantagem emocional. Pode ser mais difícil de identificar, mas causa grande sofrimento.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="cyberbullying">
+            <h2>Cyberbullying: O que é e como combater</h2>
+            <p>O cyberbullying é a prática de bullying através de meios digitais, como redes sociais, aplicativos de mensagem, e-mails e jogos online. Pode ser ainda mais prejudicial porque:</p>
+            
+            <ul>
+                <li>Atinge a vítima em qualquer lugar e a qualquer hora</li>
+                <li>Pode alcançar um público muito maior rapidamente</li>
+                <li>Permite o anonimato do agressor</li>
+                <li>O conteúdo permanece na internet por muito tempo</li>
+            </ul>
+            
+            <h3>O que fazer se você está sofrendo cyberbullying?</h3>
+            
+            <div class="actions">
+                <div class="action-card">
+                    <i class="fas fa-ban"></i>
+                    <h4>Não Responda</h4>
+                    <p>Não responda às provocações. Isso pode incentivar o agressor a continuar.</p>
+                </div>
+                
+                <div class="action-card">
+                    <i class="fas fa-save"></i>
+                    <h4>Salve as Evidências</h4>
+                    <p>Guarde prints, mensagens e qualquer material que comprove o cyberbullying.</p>
+                </div>
+                
+                <div class="action-card">
+                    <i class="fas fa-user-shield"></i>
+                    <h4>Bloqueie o Agressor</h4>
+                    <p>Use ferramentas de bloqueio nas redes sociais e aplicativos.</p>
+                </div>
+                
+                <div class="action-card">
+                    <i class="fas fa-users"></i>
+                    <h4>Conte para Alguém</h4>
+                    <p>Procure ajuda de familiares, professores ou outras pessoas de confiança.</p>
+                </div>
+            </div>
+            
+            <h3>Denuncie</h3>
+            <p>Se você está sofrendo ou testemunhou casos de cyberbullying, denuncie através da nossa caixa de denúncias anônimas ou diretamente ao NEADH.</p>
+        </section>
+        
+        <section id="denuncia">
+            <h2>Denúncia Anônima</h2>
+            <div class="anonymous-note">
+                <p><strong>Importante:</strong> Todas as denúncias são completamente anônimas. Sua identidade não será revelada em nenhuma circunstância.</p>
+            </div>
+            
+            <p>Se você presenciou ou está sofrendo qualquer tipo de bullying ou cyberbullying, utilize o formulário abaixo para fazer uma denúncia. Sua identidade será preservada e a denúncia será encaminhada para o NEADH (Núcleos Internos de Educação Antirracista e em Direitos Humanos) do IEMA Carolina.</p>
+            
+            <form id="denunciaForm">
+                <div class="form-group">
+                    <label for="tipo">Tipo de Bullying:</label>
+                    <select id="tipo" name="tipo" required>
+                        <option value="">Selecione o tipo</option>
+                        <option value="fisico">Bullying Físico</option>
+                        <option value="verbal">Bullying Verbal</option>
+                        <option value="social">Bullying Social</option>
+                        <option value="psicologico">Bullying Psicológico</option>
+                        <option value="cyberbullying">Cyberbullying</option>
+                        <option value="outro">Outro</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="local">Local do Ocorrido:</label>
+                    <input type="text" id="local" name="local" placeholder="Ex: Escola, Rede Social, etc." required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="data">Data Aproximada do Ocorrido:</label>
+                    <input type="date" id="data" name="data">
+                </div>
+                
+                <div class="form-group">
+                    <label for="descricao">Descrição do Ocorrido:</label>
+                    <textarea id="descricao" name="descricao" placeholder="Descreva com detalhes o que aconteceu..." required></textarea>
+                </div>
+                
+                <button type="submit">Enviar Denúncia Anônima</button>
+            </form>
+            
+            <div id="mensagemSucesso" style="display: none; margin-top: 1rem; padding: 1rem; background-color: #d4edda; color: #155724; border-radius: 4px;">
+                Denúncia enviada com sucesso! Obrigado por contribuir para um ambiente mais seguro.
+            </div>
+        </section>
+        
+        <section id="neadh">
+            <h2>NEADH - Núcleos Internos de Educação Antirracista e em Direitos Humanos</h2>
+            <p>O NEADH é um núcleo dedicado à promoção da educação antirracista e em direitos humanos, atuando no combate a todas as formas de discriminação e violência, incluindo o bullying e cyberbullying.</p>
+            
+            <p>No IEMA Carolina, o NEADH tem um papel fundamental na implementação de políticas de combate ao bullying, promovendo:</p>
+            
+            <ul>
+                <li>Palestras e workshops sobre diversidade e respeito</li>
+                <li>Orientação a estudantes vítimas de bullying</li>
+                <li>Mediação de conflitos</li>
+                <li>Atividades culturais que promovem a empatia e o respeito às diferenças</li>
+                <li>Formação continuada sobre educação antirracista</li>
+                <li>Implementação de políticas de direitos humanos no ambiente escolar</li>
+            </ul>
+            
+            <p>Entre em contato com o NEADH através do e-mail: <strong>neadh.carolina@iema.edu.ma.gov.br</strong></p>
+        </section>
+    </div>
+    
+    <footer>
+        <p>FECULEMA - Feira Cultural e Étnico-Racial Maranhense</p>
+        <p>IEMA Pleno Carolina - Sertão Maranhense</p>
+        <div class="contact-info">
+            <p>Projeto: Tecnologia e Empatia Digital: Conectando Mentes Para Combater o Bullying</p>
+            <p>E-mail para denúncias: <a href="mailto:neadh.carolina@iema.edu.ma.gov.br">neadh.carolina@iema.edu.ma.gov.br</a></p>
+        </div>
+        <p style="margin-top: 1rem;">&copy; 2025 - Todos os direitos reservados</p>
+    </footer>
+
+    <script>
+        document.getElementById('denunciaForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Simulação de envio da denúncia
+            // Em um ambiente real, aqui seria feita uma requisição para um servidor
+            // que enviaria o e-mail para neadh.carolina@iema.edu.ma.gov.br
+            
+            // Mostrar mensagem de sucesso
+            document.getElementById('mensagemSucesso').style.display = 'block';
+            
+            // Rolar para a mensagem de sucesso
+            document.getElementById('mensagemSucesso').scrollIntoView({ behavior: 'smooth' });
+            
+            // Limpar o formulário
+            document.getElementById('denunciaForm').reset();
+            
+            // Esconder a mensagem após 5 segundos
+            setTimeout(function() {
+                document.getElementById('mensagemSucesso').style.display = 'none';
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
